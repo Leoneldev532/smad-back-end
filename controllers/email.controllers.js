@@ -5,7 +5,7 @@ const  prisma = require("../lib/db");
 const saveEmail = async (req, res) => {
   const { email,name } = req.body;
   const { project } = req;
-
+  console.log(project,email,name)
   try {
     const newEmail = await prisma.email.create({
       data: {

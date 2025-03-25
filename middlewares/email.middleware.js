@@ -32,7 +32,7 @@ const validateRequest = async (req, res, next) => {
   // Step 4: Check if the private key has expired
   if (user.privateKey && user.privateKey.expiresAt) {
     const isExpired = dayjs(user.privateKey.expiresAt).isBefore(dayjs());
-    
+
     if (isExpired) {
       return res.status(500).json({ error: 'Your subscription has expired. Please renew your subscription.' });
     }
@@ -48,8 +48,9 @@ const validateRequest = async (req, res, next) => {
   }
 
   // Attach user and project information to the request
-  req.user = user; 
-  req.project = project; 
+  console.log(project,"------")
+  req.user = user;
+  req.project = project;
   next();
 };
 
