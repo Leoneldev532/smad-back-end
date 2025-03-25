@@ -11,7 +11,7 @@ const saveEmail = async (req, res) => {
       data: {
         email,
         projectId: project.id,
-        name:project.withName ? name: null,
+        name: project.withName ? name : undefined,
       },
     });
 
