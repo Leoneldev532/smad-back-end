@@ -3,7 +3,7 @@ const  prisma = require("../lib/db");
 
 // Contrôleur pour sauvegarder un email
 const saveEmail = async (req, res) => {
-  const { email } = req.body;
+  const { email,name } = req.body;
   const { project } = req;
 
   try {
@@ -11,6 +11,7 @@ const saveEmail = async (req, res) => {
       data: {
         email,
         projectId: project.id,
+        ...(project.withName ? { name } : {}),
       },
     });
 
@@ -18,7 +19,7 @@ const saveEmail = async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: 'Failed to save email' });
   }finally{
-    
+
     await prisma.$disconnect();
   }
 };
@@ -38,7 +39,7 @@ const updateEmail = async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: 'Failed to update email' });
   }finally{
-    
+
     await prisma.$disconnect();
   }
 };
@@ -56,7 +57,7 @@ const deleteEmail = async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: 'Failed to delete email' });
   }finally{
-    
+
     await prisma.$disconnect();
   }
 };
