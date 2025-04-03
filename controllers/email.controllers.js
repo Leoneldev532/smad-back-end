@@ -8,15 +8,17 @@ function getCountryNameByCode(countryCode) {
   return country ? country.name : "Country not found";
 }
 
-const getCountry = async () => {
+const getCountry = async (req) => {
   const url = `https://api.country.is`;
+  const clientIp = req?.ip || req?.headers['x-forwarded-for']?.split(',')[0] || 'unknown';
   try {
-    const response = await axios.get(url);
-    const countryCode =  response.data.country;
+    const response = await axios.get(url, { params: { ip: clientIp } });
+    const countryCode = response.data.country;
     const countryName = getCountryNameByCode(countryCode);
-    return countryName
+    return countryName;
   } catch (error) {
-    console.log('Failed to verify email',error);
+    console.log('Failed to get country', error);
+    return 'Country not found';
   }
 };
 
