@@ -2,26 +2,27 @@
 const { default: axios } = require("axios");
 const  prisma = require("../lib/db");
 const countriesDb = require('../lib/countries.json');
-
 function getCountryNameByCode(countryCode) {
   const country = countriesDb.find(c => c.alpha2 === countryCode);
   return country ? country.name : "Country not found";
 }
 
+// Fonction principale pour obtenir le pays
 const getCountry = async (req) => {
-  const url = `https://api.country.is`;
-  const clientIp = req?.ip || req?.headers['x-forwarded-for']?.split(',')[0] || 'unknown';
+  const url = 'https://api.country.is'; // URL corrigée avec guillemets
+  // Récupération de l'IP avec priorité à x-forwarded-for pour Vercel
+  const clientIp = req?.headers['x-forwarded-for']?.split(',')[0]?.trim() || req?.ip || 'unknown';
+
   try {
-      const response = await axios.get(url, { params: { ip: clientIp } });
-      const countryCode = response.data.country;
-      const countryName = getCountryNameByCode(countryCode);
-      return countryName;
+    const response = await axios.get(url, { params: { ip: clientIp } });
+    const countryCode = response.data.country; // Vérifiez que l'API renvoie bien 'country'
+    const countryName = getCountryNameByCode(countryCode);
+    return countryName;
   } catch (error) {
-      console.log('Failed to get country', error);
-      return 'Country not found';
+    console.error('Failed to get country:', error.message); // Log plus détaillé
+    return 'Country not found';
   }
 };
-
 
 // Contrôleur pour sauvegarder un email
 const saveEmail = async (req, res) => {
