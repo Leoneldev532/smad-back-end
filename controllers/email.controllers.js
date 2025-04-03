@@ -12,15 +12,16 @@ const getCountry = async (req) => {
   const url = `https://api.country.is`;
   const clientIp = req?.ip || req?.headers['x-forwarded-for']?.split(',')[0] || 'unknown';
   try {
-    const response = await axios.get(url, { params: { ip: clientIp } });
-    const countryCode = response.data.country;
-    const countryName = getCountryNameByCode(countryCode);
-    return countryName;
+      const response = await axios.get(url, { params: { ip: clientIp } });
+      const countryCode = response.data.country;
+      const countryName = getCountryNameByCode(countryCode);
+      return countryName;
   } catch (error) {
-    console.log('Failed to get country', error);
-    return 'Country not found';
+      console.log('Failed to get country', error);
+      return 'Country not found';
   }
 };
+
 
 // Contrôleur pour sauvegarder un email
 const saveEmail = async (req, res) => {
