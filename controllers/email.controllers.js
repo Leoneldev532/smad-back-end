@@ -1,17 +1,41 @@
 
+const { default: axios } = require("axios");
 const  prisma = require("../lib/db");
+const countriesDb = require('../lib/countries.json');
+
+function getCountryNameByCode(countryCode) {
+  const country = countriesDb.find(c => c.alpha2 === countryCode);
+  return country ? country.name : "Country not found";
+}
+
+const getCountry = async () => {
+  const url = `https://api.country.is`;
+  try {
+    const response = await axios.get(url);
+    const countryCode =  response.data.country;
+    const countryName = getCountryNameByCode(countryCode);
+    return countryName
+  } catch (error) {
+    console.log('Failed to verify email',error);
+  }
+};
 
 // Contrôleur pour sauvegarder un email
 const saveEmail = async (req, res) => {
   const { email,name } = req.body;
+
+  const country = await getCountry();
+  const referrer = req.headers.referer || req.headers.referrer || 'not found';
+
   const { project } = req;
-  console.log(project,email,name)
   try {
     const newEmail = await prisma.email.create({
       data: {
         email,
         projectId: project.id,
         name: project.withName ? name : undefined,
+        referrer,
+        country
       },
     });
 
