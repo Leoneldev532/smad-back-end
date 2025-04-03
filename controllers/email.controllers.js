@@ -32,7 +32,7 @@ const saveEmail = async (req, res) => {
   const { email, name } = req.body;
 
   const country = await getCountry(req);
-  const referrer = req.headers.referer || req.headers.referrer || 'not found';
+  const referrer = req.get("Referer") || "/"
 
   const { project } = req;
   try {
