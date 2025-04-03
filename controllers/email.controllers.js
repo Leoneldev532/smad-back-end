@@ -1,22 +1,25 @@
+const axios = require('axios');
+const prisma = require('../lib/db');
+const requestIp = require('request-ip')
 
-const { default: axios } = require("axios");
-const  prisma = require("../lib/db");
-const countriesDb = require('../lib/countries.json');
-function getCountryNameByCode(countryCode) {
-  const country = countriesDb.find(c => c.alpha2 === countryCode);
-  return country ? country.name : "Country not found";
-}
+const API_KEY = 'd7acab5bcf86475793a4eb79014ebfcb'; // Remplacez par votre clé API
 
 // Fonction principale pour obtenir le pays
 const getCountry = async (req) => {
-  const url = 'https://api.country.is'; // URL corrigée avec guillemets
+  const url = 'https://api.ipgeolocation.io/ipgeo';
   // Récupération de l'IP avec priorité à x-forwarded-for pour Vercel
-  const clientIp = req?.headers['x-forwarded-for']?.split(',')[0]?.trim() || req?.ip || 'unknown';
-
+  // const clientIp = req?.headers['x-forwarded-for']?.split(',')[0]?.trim() || req?.ip || 'unknown';
+  const clientIp = requestIp.getClientIp(req);
+   console.log(clientIp,"---===")
   try {
-    const response = await axios.get(url, { params: { ip: clientIp } });
-    const countryCode = response.data.country; // Vérifiez que l'API renvoie bien 'country'
-    const countryName = getCountryNameByCode(countryCode);
+    const response = await axios.get(url, {
+      params: {
+        apiKey: API_KEY,
+        ip: clientIp
+      }
+    });
+    const countryName = response.data.country_name; // Vérifiez que l'API renvoie bien 'country_name'
+    console.log(countryName)
     return countryName;
   } catch (error) {
     console.error('Failed to get country:', error.message); // Log plus détaillé
@@ -26,9 +29,9 @@ const getCountry = async (req) => {
 
 // Contrôleur pour sauvegarder un email
 const saveEmail = async (req, res) => {
-  const { email,name } = req.body;
+  const { email, name } = req.body;
 
-  const country = await getCountry();
+  const country = await getCountry(req);
   const referrer = req.headers.referer || req.headers.referrer || 'not found';
 
   const { project } = req;
@@ -39,15 +42,14 @@ const saveEmail = async (req, res) => {
         projectId: project.id,
         name: project.withName ? name : undefined,
         referrer,
-        country
+        country,
       },
     });
 
     res.status(201).json(newEmail);
   } catch (error) {
     res.status(500).json({ error: 'Failed to save email' });
-  }finally{
-
+  } finally {
     await prisma.$disconnect();
   }
 };
@@ -66,8 +68,7 @@ const updateEmail = async (req, res) => {
     res.status(200).json(updatedEmail);
   } catch (error) {
     res.status(500).json({ error: 'Failed to update email' });
-  }finally{
-
+  } finally {
     await prisma.$disconnect();
   }
 };
@@ -84,13 +85,9 @@ const deleteEmail = async (req, res) => {
     res.status(200).json(deletedEmail);
   } catch (error) {
     res.status(500).json({ error: 'Failed to delete email' });
-  }finally{
-
+  } finally {
     await prisma.$disconnect();
   }
 };
 
-
-
-
-module.exports = { saveEmail, updateEmail, deleteEmail};
+module.exports = { saveEmail, updateEmail, deleteEmail };
