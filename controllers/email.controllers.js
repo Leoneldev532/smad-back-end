@@ -10,7 +10,7 @@ const getCountry = async (req) => {
   // Récupération de l'IP avec priorité à x-forwarded-for pour Vercel
   // const clientIp = req?.headers['x-forwarded-for']?.split(',')[0]?.trim() || req?.ip || 'unknown';
   const clientIp = requestIp.getClientIp(req);
-   console.log(clientIp,"---===")
+  //  console.log(clientIp,"---===")
   try {
     const response = await axios.get(url, {
       params: {
@@ -19,7 +19,7 @@ const getCountry = async (req) => {
       }
     });
     const countryName = response.data.country_name; // Vérifiez que l'API renvoie bien 'country_name'
-    console.log(countryName)
+    // console.log(countryName)
     return countryName;
   } catch (error) {
     console.error('Failed to get country:', error.message); // Log plus détaillé

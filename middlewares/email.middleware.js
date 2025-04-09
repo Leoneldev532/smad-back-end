@@ -48,7 +48,6 @@ const validateRequest = async (req, res, next) => {
   }
 
   // Attach user and project information to the request
-  console.log(project,"------")
   req.user = user;
   req.project = project;
   next();

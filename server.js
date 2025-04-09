@@ -5,6 +5,7 @@ const cors = require("cors");
 require('dotenv').config();
 const emailRoutes = require("./routes/email.routes");
 const emailRoutesv2 = require("./routes/emailv2.routes");
+const mapRoutes= require("./routes/map.routes");
 const userRoutes = require("./routes/user.routes");
 const errorHandler = require("./middlewares/errorHandler");
 const app = express();
@@ -19,6 +20,8 @@ app.use(errorHandler);
 
 // Routes
 app.use("/api/v1/email", emailRoutes);
+app.use("/api/v1/map", mapRoutes);
+
 app.use("/api/v2/email", emailRoutesv2);
 // app.use("/api/users", userRoutes);
 
