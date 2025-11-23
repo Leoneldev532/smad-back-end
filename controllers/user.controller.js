@@ -2,7 +2,6 @@
 const  prisma = require("../lib/db");
 
 
-// Contrôleur pour récupérer tous les projets d'un utilisateur
 const getUserProjects = async (req, res) => {
     const { user } = req;
   
@@ -20,7 +19,7 @@ const getUserProjects = async (req, res) => {
       }
   };
   
-  // Contrôleur pour récupérer tous les emails d'un projet
+  
   const getProjectEmails = async (req, res) => {
     const { project_id } = req.params;
   

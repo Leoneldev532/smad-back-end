@@ -4,14 +4,12 @@ const saveMapLink = async (req, res) => {
   const { link, project_id } = req.body;
 
   try {
-    // Vérification des champs requis
     if (!link || !project_id) {
       return res.status(400).json({
         error: 'Link and projectId are required'
       });
     }
 
-    // Création de la nouvelle map
     const newMap = await prisma.map.create({
       data: {
         link,
@@ -24,7 +22,6 @@ const saveMapLink = async (req, res) => {
       data: newMap
     });
   } catch (error) {
-    // console.error('Failed to save map link:', error.message);
     res.status(500).json({
       error: 'Failed to save map link',
       message: error.message
@@ -39,7 +36,6 @@ const getMapLink = async (req, res) => {
   const { map_id, project_id } = req.query;
 
   try {
-    // Vérification de la présence des deux paramètres
     if (!map_id || !project_id) {
       return res.status(400).json({
         error: 'Map ID and projectId are required'
