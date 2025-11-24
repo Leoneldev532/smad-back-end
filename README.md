@@ -2,7 +2,7 @@
 
 ## 🎯 Objective
 
-The Smad Backend provides a robust REST API that powers the Smad waitlist platform. It enables developers and businesses to manage multiple waitlists programmatically, handle user authentication, store subscriber data, and integrate seamlessly with the frontend application. Built for scalability and performance, it allows focusing on product development rather than backend infrastructure.
+The Smad Backend provides a robust REST API that powers the Smad waitlist platform. It enables developers and businesses to manage multiple waitlists programmatically.
 
 ## 📁 Related Repositories
 
