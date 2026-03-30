@@ -30,13 +30,13 @@ const validateRequest = async (req, res, next) => {
   }
 
   // Step 4: Check if the private key has expired
-  if (user.privateKey && user.privateKey.expiresAt) {
-    const isExpired = dayjs(user.privateKey.expiresAt).isBefore(dayjs());
+  // if (user.privateKey && user.privateKey.expiresAt) {
+  //   const isExpired = dayjs(user.privateKey.expiresAt).isBefore(dayjs());
 
-    if (isExpired) {
-      return res.status(500).json({ error: 'Your subscription has expired. Please renew your subscription.' });
-    }
-  }
+  //   if (isExpired) {
+  //     return res.status(500).json({ error: 'Your subscription has expired. Please renew your subscription.' });
+  //   }
+  // }
 
   // Step 5: Check if the project belongs to the user
   const project = await prisma.project.findUnique({
